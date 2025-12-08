@@ -7,13 +7,20 @@ export default class Particle {
         this.pos = new Vec2(x, y);
         this.fov = fov;
 
+        this.rotation = 0;
         this.rotationSpeed = 0.01;
+
+        this.walkingSpeed = 1;
 
         this.rays = [];
         this.#createRays();
+
+        this.velocity = new Vec2();
+        this.keyboardControls = false;
     }
 
     addKeyboardControls() {
+        this.keyboardControls = true;
         this.pressedKeys = new Set();
         window.addEventListener("keydown", e => this.pressedKeys.add(e.key.toLowerCase()));
         window.addEventListener("keyup", e => this.pressedKeys.delete(e.key.toLowerCase()));
@@ -27,19 +34,36 @@ export default class Particle {
 
     #createRays() {
         for(let angle = -this.fov / 2; angle < this.fov / 2; angle += 0.5) {
-            this.rays.push(new Ray(this.pos, degToRad(angle)));
+            this.rays.push(new Ray(this.pos, this.rotation + degToRad(angle)));
         }
     }
 
     rotate(angle) {
+        this.rotation += angle;
         for(const ray of this.rays) {
             ray.rotate(angle);
         }
     }
 
     update() {
-        if(this.pressedKeys.has("a")) this.rotate(-this.rotationSpeed);
-        else if(this.pressedKeys.has("d")) this.rotate(this.rotationSpeed);
+        if(this.keyboardControls) {
+            if(this.pressedKeys.has("a"))
+                this.velocity.update(-this.walkingSpeed, 0);
+            else if (this.pressedKeys.has("d"))
+                this.velocity.update(this.walkingSpeed, 0);
+
+            this.velocity.rotate(this.rotation + Math.PI / 2);
+            this.pos.add(this.velocity.x, this.velocity.y);
+
+            if(this.pressedKeys.has("w"))
+                this.velocity.update(0, -this.walkingSpeed);
+            else if (this.pressedKeys.has("s"))
+                this.velocity.update(0, this.walkingSpeed);
+
+            this.velocity.rotate(this.rotation + Math.PI / 2);
+            this.pos.add(this.velocity.x, this.velocity.y);
+            this.velocity.update(0, 0);
+        }
     }
 
     castRays(lines, closestPts) {
@@ -54,6 +78,7 @@ export default class Particle {
                 }
             }
 
+            if(closestPt) closestPt.offset *= Math.cos(ray.dir.angle() - this.rotation);
             closestPts.push(closestPt);
         }
     }

@@ -16,13 +16,17 @@ const scene = new Scene(canvas, 700, 700, particle);
 const scene3d = new Scene3D(canvas3dImage, 700, 700, scene);
 
 particle.addKeyboardControls();
-particle.addMouseController(canvas);
+// particle.addMouseController(canvas);
 scene.addRandomLines();
+scene3d.addMouseController();
 
 function animate() {
     scene.update();
+    scene3d.update();
+
     scene.draw();
     scene3d.draw();
+
     requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);

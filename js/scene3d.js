@@ -10,7 +10,31 @@ export default class Scene3D {
 
         this.scene = scene;
 
-        this.partitions = [];
+        this.partitionWidth = 0;
+        this.sceneWidthSq = width * width;
+        this.scenePartitions = [];
+
+        this.rotationSpeed = 0.01;
+        this.locked = false;
+    }
+
+    addMouseController() {
+        window.addEventListener("click", async () => {
+            if(document.pointerLockElement === this.canvas) {
+                document.exitPointerLock();
+            } else {
+                await this.canvas.requestPointerLock();
+            }
+        });
+
+        document.addEventListener("pointerlockchange", () => {
+            this.locked = document.pointerLockElement === this.canvas;
+        });
+
+        window.addEventListener("mousemove", e => {
+            if(e.movementX === 0 || !this.locked) return;
+            this.scene.particle.rotate(this.rotationSpeed * e.movementX / 8);
+        });
     }
 
     #setCanvasSize() {
@@ -19,24 +43,23 @@ export default class Scene3D {
     }
 
     update() {
-
+        this.scenePartitions = this.scene.castedRaysIntPoints.map(pt => pt?.offset ?? 0);
+        this.partitionWidth = this.width / this.scenePartitions.length;
     }
 
     draw() {
-        const { context } = this;
-        const { castedRaysIntPoints } = this.scene;
+        const { context, sceneWidthSq, partitionWidth: w } = this;
         
         context.clearRect(0, 0, canvas.width, canvas.height);
         context.save();
-        this.partitions = castedRaysIntPoints.map(pt => pt?.offset ?? 0);
-        const w = this.width / this.partitions.length;
-        const sceneWidthSq = this.width * this.width;
-        for(let i = 0; i < this.partitions.length; i++) {
-            const b = map(this.partitions[i] * this.partitions[i], 0, sceneWidthSq, 255, 0);
-            const h = map(this.partitions[i], 0, this.width, this.height, 0)
-            context.fillStyle = `rgb(${b}, ${b}, ${b})`;
+
+        for(let i = 0; i < this.scenePartitions.length; i++) {
+            const b = map(this.scenePartitions[i] * this.scenePartitions[i], 0, sceneWidthSq, 100, 0);
+            const h = map(this.scenePartitions[i], 0, this.width, this.height, 0)
+            context.fillStyle = `hsl(0, 0%, ${b}%)`;
             context.fillRect(i * w, (this.height - h) / 2, w + 1, h);
         }
+
         context.restore();
     }
 }
