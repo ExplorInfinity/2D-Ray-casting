@@ -47,22 +47,20 @@ export default class Particle {
 
     update() {
         if(this.keyboardControls) {
+            let vx = 0, vy = 0;
             if(this.pressedKeys.has("a"))
-                this.velocity.update(-this.walkingSpeed, 0);
+                vx -= this.walkingSpeed;
             else if (this.pressedKeys.has("d"))
-                this.velocity.update(this.walkingSpeed, 0);
-
-            this.velocity.rotate(this.rotation + Math.PI / 2);
-            this.pos.add(this.velocity.x, this.velocity.y);
+                vx += this.walkingSpeed;
 
             if(this.pressedKeys.has("w"))
-                this.velocity.update(0, -this.walkingSpeed);
+                vy -= this.walkingSpeed;
             else if (this.pressedKeys.has("s"))
-                this.velocity.update(0, this.walkingSpeed);
+                vy += this.walkingSpeed;
 
+            this.velocity.update(vx, vy);
             this.velocity.rotate(this.rotation + Math.PI / 2);
             this.pos.add(this.velocity.x, this.velocity.y);
-            this.velocity.update(0, 0);
         }
     }
 
