@@ -4,7 +4,7 @@ import { lerp } from "./utils.js";
 export default class Ray {
     constructor(pos, angle) {
         this.pos = pos;
-        this.dir = Vec2.fromAngle(angle).scale(25);
+        this.dir = Vec2.fromAngle(angle);
     }
 
     intersectionWithLine(line) {

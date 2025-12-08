@@ -13,3 +13,11 @@ export function randInt(start, end) {
 export function lerp(a, b, t) {
     return a*(1-t) + b*t;
 }
+
+export function invLerp(a, b, v) {
+    return (v - a) / (b - a);
+}
+
+export function map(v, a, b, c, d) {
+    return lerp(c, d, invLerp(a, b, v));
+}
