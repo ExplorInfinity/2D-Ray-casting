@@ -60,10 +60,10 @@ export default class Scene {
     draw() {
         const { context, particle } = this;
         context.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         for (const line of this.lines) line.draw(context);
 
-        // particle.update();
+        particle.update();
         this.#drawCastedRays({ rayOpacity: 0.2 });
         particle.draw(context, { size: 5 });
     }

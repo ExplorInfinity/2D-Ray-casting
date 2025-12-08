@@ -31,6 +31,10 @@ export default class Ray {
         };
     }
 
+    rotate(angle) {
+        this.dir.rotate(angle);
+    }
+
     drawIntersectionWithLine(context, line) {
         const point = this.intersectionWithLine(line);
         if(!point) return;

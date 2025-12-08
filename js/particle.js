@@ -7,8 +7,16 @@ export default class Particle {
         this.pos = new Vec2(x, y);
         this.fov = fov;
 
+        this.rotationSpeed = 0.01;
+
         this.rays = [];
         this.#createRays();
+    }
+
+    addKeyboardControls() {
+        this.pressedKeys = new Set();
+        window.addEventListener("keydown", e => this.pressedKeys.add(e.key.toLowerCase()));
+        window.addEventListener("keyup", e => this.pressedKeys.delete(e.key.toLowerCase()));
     }
 
     addMouseController(canvas) {
@@ -23,8 +31,15 @@ export default class Particle {
         }
     }
 
-    update() {
+    rotate(angle) {
+        for(const ray of this.rays) {
+            ray.rotate(angle);
+        }
+    }
 
+    update() {
+        if(this.pressedKeys.has("a")) this.rotate(-this.rotationSpeed);
+        else if(this.pressedKeys.has("d")) this.rotate(this.rotationSpeed);
     }
 
     castRays(lines, closestPts) {

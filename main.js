@@ -15,6 +15,7 @@ const particle = new Particle(
 const scene = new Scene(canvas, 700, 700, particle);
 const scene3d = new Scene3D(canvas3dImage, 700, 700, scene);
 
+particle.addKeyboardControls();
 particle.addMouseController(canvas);
 scene.addRandomLines();
 
