@@ -37,6 +37,10 @@ export default class Scene {
         }
     }
 
+    updateFOV(fov) {
+        this.particle.updateFOV(fov);
+    }
+
     update() {
         this.castedRaysIntPoints = [];
         this.particle.castRays(this.lines, this.castedRaysIntPoints);

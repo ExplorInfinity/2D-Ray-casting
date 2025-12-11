@@ -33,9 +33,15 @@ export default class Particle {
     }
 
     #createRays() {
+        this.rays = [];
         for(let angle = -this.fov / 2; angle < this.fov / 2; angle += 0.5) {
             this.rays.push(new Ray(this.pos, this.rotation + degToRad(angle)));
         }
+    }
+
+    updateFOV(fov) {
+        this.fov = fov;
+        this.#createRays();
     }
 
     rotate(angle) {

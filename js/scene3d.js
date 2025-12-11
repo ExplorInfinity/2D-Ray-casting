@@ -15,11 +15,12 @@ export default class Scene3D {
         this.scenePartitions = [];
 
         this.rotationSpeed = 0.01;
+        this.mouseSensitivity = 0.25;
         this.locked = false;
     }
 
-    addMouseController() {
-        window.addEventListener("click", async () => {
+    addMouseController(canvas) {
+        canvas.addEventListener("dblclick", async () => {
             if(document.pointerLockElement === this.canvas) {
                 document.exitPointerLock();
             } else {
@@ -33,8 +34,12 @@ export default class Scene3D {
 
         window.addEventListener("mousemove", e => {
             if(e.movementX === 0 || !this.locked) return;
-            this.scene.particle.rotate(this.rotationSpeed * e.movementX / 8);
+            this.scene.particle.rotate(this.rotationSpeed * e.movementX * this.mouseSensitivity);
         });
+    }
+
+    updateMouseSensitivity(v) {
+        this.mouseSensitivity = v;
     }
 
     #setCanvasSize() {

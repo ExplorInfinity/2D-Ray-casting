@@ -15,10 +15,30 @@ const particle = new Particle(
 const scene = new Scene(canvas, 700, 700, particle);
 const scene3d = new Scene3D(canvas3dImage, 700, 700, scene);
 
+const fovInput = document.getElementById("fov");
+const fovNumberInput = document.getElementById("fovValue");
+fovInput.value = fovNumberInput.value = scene.particle.fov;
+for (const node of [fovInput, fovNumberInput]) {
+    node.addEventListener("input", e => {
+        scene.updateFOV(Number(e.target.value));
+        fovInput.value = fovNumberInput.value = e.target.value;
+    });
+}
+
+const sensitivityInput = document.getElementById("sensitivity");
+const sensitivityNumberInput = document.getElementById("sensitivityValue");
+sensitivityInput.value = sensitivityNumberInput.value = scene3d.mouseSensitivity;
+for (const node of [sensitivityInput, sensitivityNumberInput]) {
+    node.addEventListener("input", e => {
+        scene3d.updateMouseSensitivity(Number(e.target.value));
+        sensitivityInput.value = sensitivityNumberInput.value = e.target.value;
+    });
+}
+
 particle.addKeyboardControls();
 // particle.addMouseController(canvas);
 scene.addRandomLines();
-scene3d.addMouseController();
+scene3d.addMouseController(canvas3dImage);
 
 function animate() {
     scene.update();
